@@ -3,7 +3,6 @@
   padding: clamp(var(--space-5), 4vw, var(--space-6));
 }
 
-/* Leaves the 304px reCAPTCHA widget room on phones. */
 @media (max-width: 30rem) {
   .contact-card {
     padding: var(--space-4);
@@ -22,9 +21,8 @@
   gap: var(--space-5);
 }
 
-/* The Google widget is a fixed 304x78px iframe. The container grows with it
-   (no overflow rule, so no inner scrollbar); the minimum height avoids a jump
-   while the widget loads. */
+/* The Google widget is a fixed 304x78px iframe. The minimum height avoids a
+   jump while it loads. */
 .contact-form__recaptcha {
   display: flex;
   flex-direction: column;
@@ -33,21 +31,39 @@
   padding-block: var(--space-1);
 }
 
-/* Below ~360px the card is narrower than 304px: scale the widget down from its
-   left edge instead of clipping it. */
-@media (max-width: 22.5rem) {
-  .contact-form__recaptcha > div:first-child {
-    transform: scale(0.82);
-    transform-origin: left top;
-    margin-bottom: -0.875rem;
+/* Phones only: shrink the whole widget in proportion. The negative margin
+   removes the space it no longer uses (78px x 0.32).
+   The phone simulator trims iframes from other sites on high-density screens,
+   so the iframe is larger and the box Google sizes inline (div[style]) hides
+   the empty rest. */
+@media (max-width: 30rem) {
+  .contact-form__recaptcha {
+    min-height: 3.875rem;
   }
-}
 
-/* Foldable phones (280px). */
-@media (max-width: 18.75rem) {
-  .contact-form__recaptcha > div:first-child {
-    transform: scale(0.65);
-    margin-bottom: -1.75rem;
+  .contact-form__recaptcha div[style] {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    margin-bottom: -25px;
+    transform: scale(0.68);
+    transform-origin: left top;
+  }
+
+  .contact-form__recaptcha iframe {
+    width: 400%;
+    height: 312px;
+  }
+
+  /* Same box as Google's, drawn behind it, so its four edges always show. */
+  .contact-form__recaptcha div[style]::before {
+    content: '';
+    position: absolute;
+    inset: 0 2px 2px 0;
+    z-index: -1;
+    border: 1px solid #525252;
+    border-radius: 3px;
+    background: #222;
   }
 }
 

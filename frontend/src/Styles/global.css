@@ -10,6 +10,7 @@ html {
 }
 
 body {
+  min-width: 20rem; /* 320px, the smallest phone supported */
   min-height: 100vh;
   font-family: var(--font-sans);
   font-size: var(--font-size-base);
