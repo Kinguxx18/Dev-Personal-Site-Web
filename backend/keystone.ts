@@ -3,6 +3,7 @@ import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3'
 import { config } from '@keystone-6/core'
 import { lists } from './schema'
 import { withAuth, session } from './auth'
+import { downloadCv } from './cv'
 
 // Comma-separated list of frontend origins allowed to call the API.
 const corsOrigins = (process.env.CORS_ORIGIN ?? 'http://localhost:5173')
@@ -18,6 +19,10 @@ export default withAuth(
       cors: {
         origin: corsOrigins,
         credentials: true,
+      },
+      // Public download of the CV uploaded in About.
+      extendExpressApp(app) {
+        app.get('/cv/:name', downloadCv)
       },
     },
 

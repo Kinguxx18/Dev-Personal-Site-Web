@@ -4,3 +4,4 @@ generated/
 keystone.db
 *.log
 backups/
+uploads/

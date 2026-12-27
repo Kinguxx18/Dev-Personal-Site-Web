@@ -35,10 +35,12 @@ model Trait {
 }
 
 model About {
-  id          String @id @default(cuid())
-  name        String @default("")
-  title       String @default("")
-  description String @default("")
+  id          String  @id @default(cuid())
+  name        String  @default("")
+  title       String  @default("")
+  description String  @default("")
+  cv_filesize Int?
+  cv_filename String?
 }
 
 model Contact {

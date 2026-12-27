@@ -1,7 +1,9 @@
+import ProfileActions from '../../components/ProfileActions/ProfileActions.component'
 import SectionHeading from '../../components/SectionHeading/SectionHeading.component'
 import StatusMessage from '../../components/StatusMessage/StatusMessage.component'
 import TraitCard from '../../components/TraitCard/TraitCard.component'
 import { useProfile } from '../../hooks/useProfile.hook.ts'
+import { getSocialLinks } from '../../utils/socialLinks.util.ts'
 
 function About() {
   const profile = useProfile()
@@ -21,7 +23,8 @@ function About() {
     )
   }
 
-  const { about, traits } = profile.data
+  const { about, contact, traits } = profile.data
+  const github = getSocialLinks(contact).find((link) => link.id === 'github')
   // The biography is plain text; blank lines separate paragraphs.
   const paragraphs = about?.description.split(/\n\s*\n/).filter((text) => text.trim()) ?? []
 
@@ -42,6 +45,8 @@ function About() {
           )}
         </div>
       </section>
+
+      <ProfileActions cvUrl={about?.cvUrl} projectsUrl={github?.href} />
 
       {traits.length > 0 && (
         <section aria-labelledby="traits-heading">
