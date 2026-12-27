@@ -112,9 +112,10 @@ the router outlet context instead of fetching it again.
 
 ### Loading screen
 
-`LoadingScreen` covers the site when a visitor arrives. It stays 2 seconds
-(`MIN_MS`), or longer if the profile is still loading, with a limit of 10
-seconds. It does not appear again while moving between pages.
+`LoadingScreen` covers the site when a visitor arrives and on every change
+between About, Skills and Contact. It stays 2 seconds (`MIN_MS`), or longer if
+the profile is still loading, with a limit of 10 seconds. `RootLayout` starts
+it again by changing its `key`. Universe has its own transition instead.
 
 ### Stars and Universe
 
