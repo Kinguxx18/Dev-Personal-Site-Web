@@ -3,6 +3,7 @@
 @import './reset.css';
 @import './global.css';
 @import './layout.css';
+@import './loading-screen.css';
 @import './navbar.css';
 @import './footer.css';
 @import './headings.css';
@@ -13,3 +14,7 @@
 @import './contact.css';
 @import './social-links.css';
 @import './status-message.css';
+@import './universe.css';
+@import './universe-marker.css';
+@import './universe-panel.css';
+@import './universe-credits.css';

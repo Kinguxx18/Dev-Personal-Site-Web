@@ -1,0 +1,103 @@
+/* Facts about the open body (UniversePanel component). */
+.universe-panel {
+  position: absolute;
+  bottom: clamp(1.125rem, 4vh, 3.75rem);
+  left: max(var(--space-4), 4vw);
+  z-index: 2;
+  display: grid;
+  gap: var(--space-4);
+  width: min(24.5rem, 34vw);
+  max-height: calc(100vh - 6.5rem);
+  overflow-y: auto;
+
+  line-height: 1.6;
+  text-shadow: 0 0 0.625rem #000, 0 0 0.25rem #000;
+  cursor: auto;
+  touch-action: pan-y;
+  animation: universe-panel-rise 0.8s 0.35s both;
+}
+
+.universe-panel__kind {
+  margin-bottom: calc(-1 * var(--space-3));
+  color: var(--color-accent-strong);
+}
+
+.universe-panel__title {
+  font-size: clamp(2rem, 4vw, 3.125rem);
+  line-height: 1.05;
+}
+
+.universe-panel__title:focus {
+  outline: none;
+}
+
+.universe-panel__facts {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.universe-panel__fact {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: var(--space-4);
+}
+
+.universe-panel__fact dt,
+.universe-panel__sound {
+  color: var(--color-text-muted);
+}
+
+.universe-panel__fact dd {
+  font-weight: 600;
+}
+
+.universe-panel__sound {
+  font-size: var(--font-size-md);
+}
+
+.universe-panel__actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: var(--space-2);
+  text-shadow: none;
+}
+
+.universe-panel__actions .button--secondary {
+  padding-inline: var(--space-3);
+}
+
+@keyframes universe-panel-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.125rem);
+  }
+}
+
+/* Short screens: the buttons stay in sight while the text scrolls. */
+@media (max-height: 43.75rem) {
+  .universe-panel__actions {
+    padding-top: var(--space-3);
+    background: linear-gradient(transparent, #04060e 1rem);
+  }
+}
+
+@media (max-width: 47.5rem) {
+  .universe-panel {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    gap: var(--space-3);
+    width: auto;
+    max-height: 52vh;
+    padding: 2.5rem var(--space-4) 0;
+
+    line-height: 1.45;
+    background: linear-gradient(transparent, rgba(4, 6, 14, 0.88) 3rem);
+  }
+
+  .universe-panel__actions {
+    padding-block: var(--space-3) var(--space-4);
+    background: linear-gradient(transparent, #04060e 1rem);
+  }
+}

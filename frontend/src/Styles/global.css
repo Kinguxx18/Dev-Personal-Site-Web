@@ -48,7 +48,7 @@ body {
 
   border: 0.0625rem solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: var(--color-surface-glass);
   box-shadow: var(--shadow-card);
 }
 

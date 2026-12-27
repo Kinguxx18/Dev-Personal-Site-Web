@@ -1,0 +1,42 @@
+/* Credits dialog of the Universe page (UniverseCredits component). */
+.universe-credits {
+  width: min(35rem, 100vw - 2rem);
+  max-height: 85vh;
+  margin: auto;
+  padding: 0;
+
+  border: 0.0625rem solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  background: var(--color-surface-strong);
+}
+
+.universe-credits:focus-visible {
+  outline: none;
+}
+
+.universe-credits::backdrop {
+  background: rgba(2, 4, 10, 0.7);
+}
+
+.universe-credits__content {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  padding: var(--space-5);
+}
+
+.universe-credits__sources {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: var(--space-5);
+  list-style: disc;
+}
+
+.universe-credits__sources a {
+  color: var(--color-accent-strong);
+}
+
+.universe-credits__sources a:hover {
+  text-decoration: underline;
+}

@@ -2,7 +2,11 @@
   /* Surfaces: deep blue background with lighter cards on top. */
   --color-bg: #0b1220;
   --color-surface: #17243a;
-  --color-surface-strong: #0f1a2c; /* navbar, footer, inputs and skill chips */
+  --color-surface-glass: rgba(23, 36, 58, 0.72); /* cards, so the stars show through */
+  --color-surface-strong: #0f1a2c; /* inputs and skill chips */
+  /* Navbar and footer. Not fully opaque on purpose: under an opaque bar, Chrome
+     cuts a strip of the same height from the canvas with the stars. */
+  --color-bar: rgba(15, 26, 44, 0.96);
   --color-border: rgba(234, 242, 255, 0.1);
   --color-border-strong: rgba(234, 242, 255, 0.22);
   --color-border-hover: rgba(255, 255, 255, 0.45);
@@ -22,6 +26,8 @@
   --color-error: #fca5a5;
   --color-success: #4ade80;
   --color-logo-tile: #f1f5ff;
+  --color-loading-bg: #2a1560;
+  --color-loading-text: #d9ccff;
 
   /* Skill categories */
   --color-frontend: #60a5fa;

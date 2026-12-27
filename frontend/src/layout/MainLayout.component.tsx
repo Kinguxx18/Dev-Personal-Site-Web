@@ -1,13 +1,12 @@
 import { Outlet } from 'react-router-dom'
 import Footer from '../components/Footer/Footer.component'
 import Navbar from '../components/Navbar/Navbar.component'
-import { useAsyncData } from '../hooks/useAsyncData.hook.ts'
-import { fetchProfile } from '../services/profile.service.ts'
+import { useProfile } from '../hooks/useProfile.hook.ts'
 
 function MainLayout() {
-  // Loaded once for the whole site: the footer needs the name and social links, and the
-  // About and Contact pages read the same data through useProfile().
-  const profile = useAsyncData(fetchProfile)
+  // The footer needs the name and social links, and the About and Contact pages
+  // read the same data through useProfile().
+  const profile = useProfile()
   const data = profile.status === 'success' ? profile.data : null
 
   return (
