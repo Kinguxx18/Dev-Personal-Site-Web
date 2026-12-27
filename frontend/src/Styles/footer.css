@@ -1,6 +1,6 @@
 .footer {
   border-top: 0.0625rem solid var(--color-border);
-  background: var(--color-surface-strong);
+  background: var(--color-bar);
 }
 
 .footer__inner {

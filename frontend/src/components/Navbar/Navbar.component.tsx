@@ -1,5 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import { PATHS } from '../../routes/paths'
+import Logo from '../Logo/Logo.component'
+import UniverseLink from '../UniverseLink/UniverseLink.component'
 
 const LINKS = [
   { to: PATHS.about, label: 'About' },
@@ -12,6 +14,7 @@ function Navbar() {
     <header className="navbar">
       <div className="container navbar__inner">
         <NavLink to={PATHS.about} className="navbar__logo">
+          <Logo className="navbar__mark" />
           KINGUXX
         </NavLink>
 
@@ -30,6 +33,9 @@ function Navbar() {
                 </NavLink>
               </li>
             ))}
+            <li>
+              <UniverseLink />
+            </li>
           </ul>
         </nav>
       </div>

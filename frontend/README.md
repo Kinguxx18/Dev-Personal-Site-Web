@@ -49,7 +49,9 @@ src/
   utils/                Pure functions (no React, no requests)
   components/           Reusable UI, one folder each
   pages/                One folder per route
-  layout/               MainLayout: navbar, <Outlet>, footer
+  layout/               RootLayout: loading screen, stars, profile data
+                        MainLayout: navbar, <Outlet>, footer
+  universe/             WebGL and audio engine of the stars and Universe (plain JS)
   routes/               Paths and router
   Styles/               All the CSS (see below)
 ```
@@ -62,8 +64,8 @@ src/
 - `reset.css` and `global.css`: base rules and shared classes (`.container`,
   `.card`, `.button`, `.error-text`).
 - One file per section: `layout`, `navbar`, `footer`, `headings`, `about`,
-  `profile-actions`, `traits`, `skills`, `contact`, `social-links` and
-  `status-message`.
+  `profile-actions`, `traits`, `skills`, `contact`, `social-links`,
+  `status-message`, `loading-screen` and `universe*`.
 
 Classes are global, so each one starts with its block name:
 `.navbar__link`, and `.navbar__link--active` for a variant.
@@ -94,17 +96,42 @@ test (`*.test.ts`).
 ### Profile (About, Contact intro, footer)
 
 ```
-MainLayout
+RootLayout
   └─ useAsyncData(fetchProfile)          loading / error / success + retry
        └─ profile.service                maps the raw GraphQL arrays to Profile
             └─ graphql.service           POST to Keystone, throws on errors
                  └─ Keystone /api/graphql
+RootLayout ─ <Outlet context={profile}> ─ useProfile() in MainLayout
+           └─ props ─ LoadingScreen (ready)
 MainLayout ─ <Outlet context={profile}> ─ useProfile() in About and Contact
            └─ props ─ Footer (name, social links)
 ```
 
 The profile is requested **once** for the whole site. The pages read it from
 the router outlet context instead of fetching it again.
+
+### Loading screen
+
+`LoadingScreen` covers the site when a visitor arrives. It stays 2 seconds
+(`MIN_MS`), or longer if the profile is still loading, with a limit of 10
+seconds. It does not appear again while moving between pages.
+
+### Stars and Universe
+
+```
+RootLayout ─ SpaceBackground ─ scene.js        one canvas behind every page
+Navbar ─ UniverseLink ─ transition.js          black hole that pulls the page
+Universe page ─ gallery.js                     moves, opens and zooms the bodies
+              ├─ bodies.js, bodyPrograms.js    texts and settings, shaders
+              └─ audio/                        music and sounds, made in code
+```
+
+- `scene.js` is downloaded after the content, and the rest only when the
+  visitor goes to Universe.
+- The engine is plain JavaScript because most of it is shaders and per-frame
+  math. React talks to it through the small `.d.ts` files next to each module.
+- The stars cover the upper half of the content: `HALF` in `scene.js`.
+- Volume: `VOLUME` in `audio/music.js` and `audio/sounds.js`.
 
 ### CV and projects buttons
 

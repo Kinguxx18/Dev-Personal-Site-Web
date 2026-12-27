@@ -2,6 +2,41 @@
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  animation: layout-appear 0.6s;
+}
+
+@keyframes layout-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Stars behind every page. */
+.space-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+/* While the black hole pulls the page (src/universe/transition.js). */
+.is-leaving .layout {
+  overflow-x: clip;
+  pointer-events: none;
+}
+
+.is-leaving .navbar,
+.is-leaving .footer {
+  border-color: transparent;
+  background: transparent;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.is-leaving .navbar__link--universe,
+.is-leaving .footer nav {
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .layout__main {

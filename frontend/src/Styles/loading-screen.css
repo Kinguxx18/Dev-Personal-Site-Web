@@ -1,0 +1,88 @@
+/* Covers the site while it loads (LoadingScreen component). */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-5);
+
+  color: var(--color-loading-text);
+  background: var(--color-loading-bg);
+  transition: opacity 0.3s;
+}
+
+.loading-screen--leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-screen__orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 10.5rem;
+  height: 10.5rem;
+}
+
+/* The orbit and the dot that travels along it. */
+.loading-screen__orbit::before,
+.loading-screen__orbit::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+}
+
+.loading-screen__orbit::before {
+  inset: 0;
+  border: 0.0625rem solid;
+  opacity: 0.35;
+}
+
+.loading-screen__orbit::after {
+  top: -0.375rem;
+  left: calc(50% - 0.375rem);
+  width: 0.75rem;
+  height: 0.75rem;
+  background: currentColor;
+  transform-origin: 50% 5.625rem;
+  animation: loading-turn 1.8s linear infinite;
+}
+
+.loading-screen__logo {
+  width: 5.5rem;
+  height: 5.5rem;
+}
+
+.loading-screen__logo .logo__stroke {
+  stroke-dasharray: 1;
+  animation: loading-draw 0.7s ease-out;
+}
+
+.loading-screen__logo .logo__shape {
+  animation: loading-show 0.4s 0.35s ease-out backwards;
+}
+
+.loading-screen__text {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+@keyframes loading-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes loading-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes loading-show {
+  from {
+    opacity: 0;
+  }
+}
