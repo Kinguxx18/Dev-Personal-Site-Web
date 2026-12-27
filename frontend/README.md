@@ -62,7 +62,8 @@ src/
 - `reset.css` and `global.css`: base rules and shared classes (`.container`,
   `.card`, `.button`, `.error-text`).
 - One file per section: `layout`, `navbar`, `footer`, `headings`, `about`,
-  `traits`, `skills`, `contact`, `social-links` and `status-message`.
+  `profile-actions`, `traits`, `skills`, `contact`, `social-links` and
+  `status-message`.
 
 Classes are global, so each one starts with its block name:
 `.navbar__link`, and `.navbar__link--active` for a variant.
@@ -104,6 +105,15 @@ MainLayout ─ <Outlet context={profile}> ─ useProfile() in About and Contact
 
 The profile is requested **once** for the whole site. The pages read it from
 the router outlet context instead of fetching it again.
+
+### CV and projects buttons
+
+`ProfileActions` shows them above the traits, and hides the one with no link:
+
+- **Download CV**: the PDF uploaded in the `cv` field of About in Keystone.
+  Keystone serves it from `/cv/<name>` and stores it in `backend/uploads/`,
+  which is not in Git.
+- **My Projects**: the GitHub URL of the Contact record.
 
 ### Skills
 
@@ -180,3 +190,6 @@ Rules that keep it safe:
 
 `/api/contact` only exists inside the Vite dev server. `npm run build` produces
 static files with no API, so production needs the handler deployed on its own.
+
+The backend needs a persistent disk for the database (`DATABASE_URL`) and the
+uploaded CV (`CV_FOLDER`).

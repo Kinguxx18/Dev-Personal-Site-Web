@@ -5,6 +5,7 @@ export type About = {
   name: string
   title: string
   description: string
+  cvUrl: string | null
 }
 
 // Public contact details from the Keystone Contact list (shown on the Contact
