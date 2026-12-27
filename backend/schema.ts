@@ -1,9 +1,10 @@
 
 import { list } from '@keystone-6/core'
 import { allowAll } from '@keystone-6/core/access'
-import { text, select, integer } from '@keystone-6/core/fields'
+import { file, text, select, integer } from '@keystone-6/core/fields'
 import { password } from '@keystone-6/core/fields'
 import { timestamp } from '@keystone-6/core/fields'
+import { cvStorage, toStoredName } from './cv'
 
 // Only someone signed in to the Admin UI has a session.
 const isSignedIn = ({ session }: { session?: unknown }) => Boolean(session)
@@ -105,6 +106,12 @@ export const lists = {
       description: text({
         validation: { isRequired: true },
         ui: { label: 'Biography', displayMode: 'textarea' },
+      }),
+      // Optional. The About page only shows the download button when it is set.
+      cv: file({
+        storage: cvStorage,
+        transformName: toStoredName,
+        ui: { label: 'CV (PDF)' },
       }),
     },
   }),
