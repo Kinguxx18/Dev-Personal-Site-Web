@@ -10,8 +10,8 @@ type LoadingScreenProps = {
   ready: boolean
 }
 
-// Covers the site when a visitor arrives: at least MIN_MS, and longer only
-// while the content is still loading.
+// Covers the site when a visitor arrives or changes page: at least MIN_MS, and
+// longer only while the profile is still loading.
 function LoadingScreen({ ready }: LoadingScreenProps) {
   const [minReached, setMinReached] = useState(false)
   const [maxReached, setMaxReached] = useState(false)
